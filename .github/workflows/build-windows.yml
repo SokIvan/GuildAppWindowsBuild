@@ -1,0 +1,42 @@
+name: Build Windows Release
+
+on:
+  # Позволяет запускать сборку вручную из вкладки Actions
+  workflow_dispatch:
+  # (Опционально) Запускать при пуше в ветку main
+  push:
+    branches: [ main ]
+
+jobs:
+  build-windows:
+    # Используем виртуальную машину с Windows, где уже есть Visual Studio
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          # Можно закрепить конкретную версию, например '3.24.0'
+          # flutter-version: '3.24.0'
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      # Создаём файл dart_defines.json из секрета GitHub
+      - name: Create dart_defines.json
+        run: |
+          echo '${{ secrets.DART_DEFINES_JSON }}' > dart_defines.json
+
+      - name: Build Windows
+        run: flutter build windows --release --dart-define-from-file=dart_defines.json
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: guild-app-windows-release
+          # Загружаем всю папку Release, так как exe-файлу нужны соседние файлы
+          path: build/windows/x64/runner/Release/

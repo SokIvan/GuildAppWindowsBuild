@@ -1,0 +1,32 @@
+name: guild_app
+description: Guild messenger
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.3.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Используем стабильную ветку 2.x
+  flutter_riverpod: ^2.6.1 
+  http: ^1.6.0
+  web_socket_channel: ^3.0.3
+  flutter_secure_storage: ^9.2.4
+  shared_preferences: ^2.5.6
+  image_picker: ^1.2.4
+  intl: ^0.19.0
+  url_launcher: ^6.3.0
+  uuid: ^4.6.0
+  file_saver: ^0.2.14
+  flutter_local_notifications: ^17.2.4
+  unifiedpush: ^6.2.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
